@@ -1,0 +1,5 @@
+const city=document.getElementById("homeCity"),price=document.getElementById("homePrice"),fmt=n=>Number(n).toLocaleString("en-PK",{maximumFractionDigits:2});
+for(const c of BuildCalcRates.locations){const o=document.createElement("option");o.value=c;o.textContent=c;city.append(o)}
+city.value="Sialkot";function update(){price.textContent=BuildCalcRates.cities[city.value]?"Rs. "+fmt(BuildCalcRates.cities[city.value]):"Quote needed";document.getElementById("homeDate").textContent="Official PBS · "+BuildCalcRates.date;document.getElementById("homeCityLabel").textContent=city.value;const area=Number(document.getElementById("homeFront").value)*Number(document.getElementById("homeLength").value);document.getElementById("homeArea").textContent=area>0?fmt(area)+" sq.ft":"—";document.getElementById("homeMarla").textContent=area>0?(area/272.25).toFixed(2)+" marla":"—"}document.getElementById("quickForm").addEventListener("input",update);document.getElementById("quickForm").addEventListener("change",update);update();
+
+window.addEventListener("buildcalc:rates",update);
