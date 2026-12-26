@@ -1,0 +1,152 @@
+/* BuildCalc 13 — whole-site construction motion system. No media player or side rail. */
+:root{--ink:#182d30;--navy:#11292d;--mint:#b7e5cb;--teal:#16785e;--surface:#f8faf7;--background:#e9efeb;--white:#182d30;--muted:#536664;--gold:#16785e;--gold-light:#246e59;--ease:cubic-bezier(.17,.8,.2,1)}
+html{scrollbar-color:#77978d #e6eeea;scroll-padding-top:95px}
+body.motion-page{background:#e9efeb;color:var(--ink);overflow-x:clip;letter-spacing:0;isolation:isolate}
+.motion-page .container{width:min(92%,1380px)}
+.motion-page main{position:relative;z-index:1}
+.motion-page .header,.motion-page .app-header{background:#11292df7!important;color:#ecf8f2;border-color:#35534e!important;box-shadow:0 4px 28px #0b261a13;backdrop-filter:blur(16px)}
+.motion-page .navbar{min-height:74px}
+.motion-page .header .brand-name,.motion-page .app-header .breadcrumb strong{color:#f5faf5!important}
+.motion-page .header .brand-name span{color:var(--mint)}
+.motion-page .header .brand-name small{color:#9fbcb2}
+.motion-page .header .brand-mark{background:#28634f}
+.motion-page .nav-links a{color:#c4d5cf}
+.motion-page .nav-links a.active,.motion-page .nav-links a:hover{color:#d3f7dc}
+.motion-page .nav-links a::after{background:#a7ddba}
+.motion-page .header .outline{color:#dcf4e6;border-color:#7b9b90}
+.motion-page .header .menu{color:#e0f4e6}
+.motion-page .primary{background:#206f59;color:#fff;border-color:#206f59}
+.motion-page .primary:hover{background:#155340;border-color:#155340;box-shadow:0 12px 26px #123f3429}
+.motion-page .header .primary,.house-hero .primary,.closing-section .primary,.page-heading .primary,.welcome-panel .primary{background:#b7e5cb;color:#15382a;border-color:#b7e5cb}
+.motion-page .header .primary:hover,.house-hero .primary:hover,.closing-section .primary:hover,.page-heading .primary:hover,.welcome-panel .primary:hover{background:#d9f5e4;color:#143a2b;border-color:#d9f5e4}
+.motion-page .btn{border-radius:8px;position:relative;overflow:hidden}
+.motion-page .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#fff4 49%,transparent 72%);transform:translateX(-120%);pointer-events:none}
+.motion-page .btn:hover::before{animation:buttonShine .7s var(--ease)}
+@keyframes buttonShine{to{transform:translateX(125%)}}
+.page-progress{position:absolute;bottom:0;left:0;right:0;height:3px;pointer-events:none}.page-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#4d9c80,#c5f7d9);transform:scaleX(0);transform-origin:left}
+.cinematic-world{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 85% 25%,#cedfd6 0,transparent 65%),#e9efeb}
+.world-grid{position:absolute;inset:-80px;background-image:linear-gradient(#537e6c16 1px,transparent 1px),linear-gradient(90deg,#537e6c16 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(120deg,transparent 10%,black 78%);transform:translateY(var(--grid-shift,0px))}
+.world-building{position:absolute;width:min(1190px,100vw);height:auto;right:-8%;bottom:-5%;opacity:.34;filter:saturate(.75);mask-image:linear-gradient(100deg,transparent 6%,#000 40%)}
+.house-hero{min-height:clamp(490px,75vh,750px);padding:88px 0 144px;display:flex;align-items:center}
+.house-hero::before{opacity:1;animation:none;inset:-7%;transform:scale(1.03) translateY(var(--hero-shift,0px));background-position:center 58%;will-change:transform}
+.house-hero::after{background:linear-gradient(90deg,#0b2025f7 0%,#102a2edb 32%,#0a20274d 77%,#0a20272e),linear-gradient(0deg,#10272c 0%,transparent 44%)}
+.house-layout{display:block}
+.house-copy{max-width:720px}
+.house-copy h1{font-size:clamp(58px,8.4vw,120px);letter-spacing:-.071em;line-height:.94;margin-bottom:26px}
+.house-copy h1 em{color:#b7e5cb}
+.house-copy>p:not(.hero-kicker){font-size:clamp(16px,1.65vw,22px)}
+.house-copy .hero-kicker{font-size:12px;letter-spacing:2.6px}
+.hero-perks{font-size:13px}
+.hero-actions{margin-top:30px}
+.hero-actions .btn{min-height:55px}
+.hero-link{color:#fff!important;border-color:#c4e2d6!important}
+.hero-link:hover{background:#ffffff19}
+.quick-strip{position:relative;margin-top:-81px;padding:0 0 65px;z-index:2;background:transparent}
+.quick-card{max-width:none;margin:0;width:100%;padding:clamp(23px,3.2vw,44px);border-radius:18px;box-shadow:0 25px 70px #203d3024;background:#fdfefa}
+.quick-card h2{font-size:clamp(28px,3.5vw,43px)}
+.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0;gap:18px}
+.quick-card .quick-area{display:grid;background:#e9f4eb}
+.quick-card .quick-area strong{font-size:clamp(20px,2.6vw,29px)}
+.market-section{background:#142e32;color:#e7f2ed;padding:clamp(45px,6vw,90px) 0}
+.market-section .section-head-new h2,.market-section .card-eyebrow{color:#c9efda}
+.market-section .muted,.market-section .section-head-new [data-rate-status]{color:#c2d6ce}
+.market-section .outline{border-color:#769b8b;color:#e0f4e6}
+.market-section .outline:hover{background:#e0f4e619}
+.market-tiles{gap:clamp(12px,1.7vw,24px)}
+.market-tile{background:#f9fcf8;color:#162e30;border:1px solid #dce8df;padding:0 19px 23px;border-radius:12px;box-shadow:0 13px 25px #081f2352;overflow:hidden}
+.material-photo{height:124px;display:block;position:relative;overflow:hidden;background:#b8c6bd;border-radius:8px;isolation:isolate;margin-bottom:14px}
+.material-photo::before{content:"";position:absolute;inset:0;background-image:var(--img);background-size:cover;background-position:center;transform:scale(1.04);transition:transform .75s var(--ease),filter .75s}
+.material-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#10302310,transparent 45%,#102d2a36);pointer-events:none}
+.material-cement{--img:url('../images/material-cement.webp')}.material-brick{--img:url('../images/material-brick.webp')}.material-steel{--img:url('../images/material-steel.webp')}.material-sand,.material-stone{--img:url('../images/material-sand.webp')}
+.market-tile .material-photo{height:clamp(125px,15vw,224px);margin:0 -19px 20px;border-radius:0}
+.market-tile:hover .material-photo::before,.manufacturer:hover .material-photo::before,.grade:hover .material-photo::before{transform:scale(1.15);filter:saturate(1.12)}
+.tilt-card{transform-style:preserve-3d;transition:transform .28s var(--ease),box-shadow .28s,border-color .28s}
+.tilt-card:hover{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-5px);box-shadow:0 17px 35px #123d3030}
+.market-tile>span:last-child{display:inline-block;margin-top:8px;transition:transform .25s}.market-tile:hover>span:last-child{transform:translateX(4px)}
+.market-tile strong{font-size:clamp(19px,2vw,26px);color:#214d41}
+.how-new{background:#f6f9f5d9;padding:clamp(45px,6vw,95px) 0}
+.section-head-new h2,.about-new h2{font-size:clamp(30px,4.3vw,53px);line-height:1.05;letter-spacing:-.05em}
+.process-grid article.process-card{background:#fdfefa;min-height:230px;border-radius:12px;padding:30px;position:relative;overflow:hidden}
+.process-icon{width:76px;height:76px;gap:5px;background:linear-gradient(135deg,#e4f3e9,#c4e0d0);border-radius:6px;transform:perspective(300px) rotateX(15deg) rotateZ(-4deg);box-shadow:5px 6px 0 #98c0ab}
+.process-icon i{transform-origin:bottom;animation:buildPiece 1.2s var(--ease) both;animation-delay:calc(var(--i,0)*.12s)}
+.process-icon i:nth-child(2){--i:1}.process-icon i:nth-child(3){--i:2}
+@keyframes buildPiece{from{transform:scaleY(.15) translateY(-15px);opacity:.1}to{transform:none;opacity:1}}
+.closing-section{background:linear-gradient(90deg,#10282ef5,#143c35e8),url('../images/construction-hero.webp') center 55%/cover;padding:clamp(42px,7vw,95px) 0}
+.about-new{background:transparent;border:0;padding:0;color:#e1f1e8;box-shadow:none}
+.about-new h2{color:#c5edd4}
+.about-new p{color:#deede6}
+.footer{background:#dce8e1!important;position:relative;z-index:2}
+.estimator,.rates-main,.calc-main{padding-top:24px;padding-bottom:55px}
+.est-title,.rates-title,.calc-heading,.page-heading{position:relative;isolation:isolate;overflow:hidden;background:#18363a!important;border:0;border-radius:13px;color:#f2faf4;padding:clamp(25px,4.3vw,58px);margin-bottom:24px;min-height:180px;box-shadow:0 14px 35px #12372b20}
+.est-title::before,.rates-title::before,.calc-heading::before,.page-heading::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#122d31fc 0%,#122d31da 40%,#122d3150 100%),url('../images/construction-hero.webp') center 52%/cover;mask-image:none;transform:scale(1.05) translateY(var(--banner-shift,0px));background-size:cover}
+.est-title h1,.rates-title h1,.calc-heading h1,.page-heading h1{font-size:clamp(33px,4vw,58px);letter-spacing:-.045em;color:#e8f7ed;margin-bottom:10px}
+.calc-heading h1 span{color:#b7e5cb}
+.est-title p,.rates-title p,.calc-heading p,.page-heading p{color:#d5e6dd!important}
+.est-title .card-eyebrow,.rates-title .card-eyebrow,.calc-heading .eyebrow{color:#a8d6b9!important;letter-spacing:2px}
+.est-title .outline,.calc-heading .outline{border-color:#95b8a6;color:#e0f6e8}
+.est-card,.rate-card,.calc-card,.panel,.metric{background:#fdfefa!important;border:1px solid #cfdfd5;border-radius:12px;box-shadow:0 9px 28px #2447380c}
+.est-card,.rate-card,.calc-card,.panel{position:relative;isolation:isolate}
+.cinematic-chapter{position:relative;isolation:isolate}
+.chapter-lines{position:absolute;z-index:-1;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;opacity:.55;background-image:linear-gradient(90deg,#659e7920 1px,transparent 1px),linear-gradient(#659e7920 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(110deg,transparent 45%,#000 100%)}
+.chapter-lines::after{content:"";position:absolute;top:9px;right:9px;width:clamp(29px,9vw,105px);height:clamp(29px,9vw,105px);border-right:1px solid #81b39e;border-top:1px solid #81b39e;transform:scale(var(--chapter-progress,1));transform-origin:top right}
+.house-hero .chapter-lines,.market-section .chapter-lines,.closing-section .chapter-lines,.est-title .chapter-lines,.rates-title .chapter-lines,.calc-heading .chapter-lines,.page-heading .chapter-lines{opacity:.75;background-image:linear-gradient(90deg,#aad7c22a 1px,transparent 1px),linear-gradient(#aad7c22a 1px,transparent 1px)}
+.heading-rule{position:relative}
+.heading-rule::after{content:"";height:2px;width:54px;display:block;background:#489977;transform:scaleX(var(--chapter-progress,1));transform-origin:left;margin:9px 0 0;opacity:.8}
+.estimator label,.quick-grid label,.quote-grid label,.calc-card label{transition:color .25s,transform .25s}
+.field-active{color:#137759!important}
+.motion-page input,.motion-page select,.motion-page textarea{transition:box-shadow .25s,border-color .25s,background .25s}
+.motion-page input:focus,.motion-page select:focus,.motion-page textarea:focus{box-shadow:0 0 0 5px #86b69834;outline-offset:1px}
+.plot-card canvas,.calc-card canvas{border:1px solid #a5c4b4;background:#f5f9f6;transition:box-shadow .3s}
+.plot-card:hover canvas,.calc-card:hover canvas{box-shadow:0 0 0 4px #b3d6c14d}
+.estimate-card{background:linear-gradient(130deg,#153439,#1d4b3e)!important;overflow:hidden;position:relative;isolation:isolate;border-radius:12px;color:#fff}
+.estimate-card .hero-budget{color:#c8f2d6;overflow-wrap:anywhere}
+.manufacturer,.grade{position:relative;border-radius:10px!important;overflow:hidden}
+.manufacturer .material-photo,.grade .material-photo{height:110px;margin-bottom:12px}
+.rate-card .large-price{font-variant-numeric:tabular-nums}
+.motion-page tbody tr{transition:background .2s}.motion-page tbody tr:hover{background:#e6f1e8!important}
+.motion-page .bar-track span,.motion-page .bar-track>div{background:linear-gradient(90deg,#315b52,#70b28b)}
+.app,.app-main{background:transparent!important}
+.app .sidebar{background:#152f33!important;border-color:#39554d!important;color:#e4f2ea}
+.app .sidebar .brand-name{color:#f2f8f3}.app .sidebar .brand-name span{color:#b7e5cb}.app .sidebar .brand-name small{color:#b5cabf}
+.app .sidebar .nav-caption,.app .sidebar .side-link{color:#c4d6cd}
+.app .sidebar .side-link.selected,.app .sidebar .side-link:hover{background:#2e5147!important;color:#e0fae8!important}
+.app .sidebar .side-link.unavailable{opacity:.6}
+.app .app-header .breadcrumb,.app .app-header .breadcrumb a,.app .local-status,.app .motion-toggle{color:#d5e7de}
+.app .app-header .sidebar-toggle{color:#fff}
+.app .content{max-width:1550px;margin:auto}
+.app .welcome-panel{background:linear-gradient(100deg,#143a38f5,#22614bd6),url('../images/construction-hero.webp') center/cover!important;color:#e4f3e9;border:0}
+.app .welcome-panel h2,.app .welcome-panel .panel-kicker,.app .welcome-panel p{color:#def6e5!important}
+.app .blueprint{opacity:.85}.app .plan{border-color:#b8e4c9;animation:planDraw .9s var(--ease) both}
+.app .plan-room{border-color:#b8e4c9;color:#d8efde}
+.metric{overflow:hidden}.metric::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#377c5f,#b1d9c0);transform:scaleX(var(--chapter-progress,1));transform-origin:left}
+.motion-page .motion-toggle{border-color:#8ba99a}
+.footer-inner .motion-toggle{color:#34594a}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:pageOut .23s ease both}::view-transition-new(root){animation:pageIn .4s var(--ease) both}
+@keyframes pageOut{to{opacity:.3;transform:translateY(-9px)}}@keyframes pageIn{from{opacity:.5;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){.market-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.world-building{right:-17%;opacity:.25}}
+@media(max-width:780px){.motion-page .header .nav-links{background:#143336;border-color:#44675a}.motion-page .header .nav-links a{color:#d8ede0}.motion-page .header .navbar{min-height:66px}.motion-page .container{width:92%}}
+@media(max-width:700px){.house-hero{min-height:480px;padding:55px 0 115px}.house-copy h1{font-size:clamp(48px,11.4vw,76px)}.house-hero::after{background:linear-gradient(90deg,#10272ce9,#10272c82),linear-gradient(0deg,#10272c,transparent 60%)}.quick-strip{margin-top:-62px;padding-bottom:40px}.quick-grid{gap:12px}.market-tile{padding:0 13px 16px}.market-tile .material-photo{margin:0 -13px 14px;height:125px}.world-building{right:-19%;bottom:5%;opacity:.19}.process-grid article.process-card{min-height:0;padding:23px}.est-title,.rates-title,.calc-heading,.page-heading{padding:24px 18px;min-height:0}.brand-grid,.grade-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}.manufacturer .material-photo,.grade .material-photo{height:85px}}
+@media(max-width:380px){.quick-grid{grid-template-columns:1fr}.market-tiles{grid-template-columns:1fr}}
+[data-motion-off="true"] .world-building,[data-motion-off="true"] .house-hero::before,[data-motion-off="true"] .est-title::before,[data-motion-off="true"] .rates-title::before,[data-motion-off="true"] .calc-heading::before,[data-motion-off="true"] .page-heading::before{transform:none}
+[data-motion-off="true"] .tilt-card:hover{transform:none}
+@media(prefers-reduced-motion:reduce){.tilt-card:hover{transform:none}.world-grid,.house-hero::before{transform:none}}
+@media print{.cinematic-world,.chapter-lines,.page-progress,.material-photo,.motion-toggle{display:none!important}.est-title,.rates-title,.calc-heading,.page-heading,.estimate-card{background:#fff!important;color:#111!important;box-shadow:none!important}.est-title h1,.est-title p,.rates-title h1,.rates-title p,.calc-heading h1,.calc-heading p,.estimate-card .hero-budget{color:#111!important}.est-title::before,.rates-title::before,.calc-heading::before,.page-heading::before{display:none!important}}
+.floor-massing-v13{display:flex;flex-direction:column-reverse;gap:5px;width:56%;max-width:215px;margin:20px auto 8px;transform:perspective(500px) rotateX(10deg) rotateY(-13deg)}
+.floor-massing-v13>span{display:flex;gap:8px;justify-content:space-around;align-items:center;height:22px;padding:3px 10px;background:linear-gradient(100deg,#97b7a7,#d6e7dc);box-shadow:5px 4px 0 #759c88;border:1px solid #6e9e87;animation:buildPiece .6s var(--ease) both;animation-delay:calc(var(--level)*.08s)}
+.floor-massing-v13>span>i{display:block;height:100%;width:23%;background:#315f57;border:1px solid #9cc3b1}
+@media print{.floor-massing-v13{display:none}}
+/* The technical drawing transforms into finished imagery in actual cards and sections. */
+.chapter-lines::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#b5e9cf55 49%,transparent 58%);transform:translateX(-130%);pointer-events:none}
+.assembled>.chapter-lines::before{animation:architectScan 1.8s var(--ease) both}
+@keyframes architectScan{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.material-photo::after{background-image:linear-gradient(90deg,#b3e7ce5a 1px,transparent 1px),linear-gradient(#b3e7ce5a 1px,transparent 1px),linear-gradient(135deg,#163e39cd,#153333b5);background-size:18px 18px,18px 18px,cover;opacity:0}
+.assembled .material-photo::after{animation:blueprintResolve 1.35s var(--ease) both}
+@keyframes blueprintResolve{0%{opacity:.95;clip-path:inset(0)}40%{opacity:.82;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 100% 0 0)}}
+.assembled .process-icon i{animation:buildPiece 1.2s var(--ease) both;animation-delay:calc(var(--i,0)*.12s)}
+.cinematic-chapter:not(.assembled) .process-icon i{animation:none}
+.hero-actions .moving-arrow{display:inline-block;animation:arrowTravel 2.25s ease-in-out infinite}
+@keyframes arrowTravel{0%,100%{transform:translateX(0)}48%{transform:translateX(5px)}}
+.motion-page .metric-top,.motion-page .metric p{color:#506961}
+.motion-page .metric{position:relative}
+@media print{.heading-rule::after{display:none}}

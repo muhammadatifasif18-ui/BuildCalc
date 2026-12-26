@@ -1,0 +1,79 @@
+/* Phase 10: animation-first experience, original local canvas assets. */
+.home-premium .house-hero{padding:64px 0 56px;min-height:0;overflow:hidden}
+.home-premium .house-hero::before{opacity:.55;animation:sitePan 18s ease-in-out infinite alternate}
+.home-premium .house-hero::after{background:linear-gradient(90deg,#0b232bea 0%,#102f32d9 45%,#183a37a6 100%)}
+@keyframes sitePan{0%{transform:scale(1.02) translateX(-.4%)}100%{transform:scale(1.085) translateX(.5%)}}
+.home-premium .house-layout{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:clamp(24px,4vw,60px);align-items:center}
+.home-premium .house-copy h1{font-size:clamp(46px,5.75vw,83px)}
+.home-premium .house-copy>p:not(.hero-kicker){max-width:430px}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:25px}
+.hero-actions .primary{background:#b7d7b9;color:#123a32;box-shadow:0 5px 25px #1a502b33}
+.hero-actions .primary:hover{background:#d0e6cc}
+.hero-link{border:1px solid #a4c0ad72;color:#e4f1e9}
+.hero-link:hover{background:#b7d7b91b}
+.arrow-motion{display:inline-block;animation:arrowNudge 1.8s ease-in-out infinite}
+@keyframes arrowNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.site-scene{background:#193a39;border:1px solid #60877d;border-radius:17px;overflow:hidden;color:#deebe1;min-width:0;box-shadow:0 20px 57px #091d2344}
+.hero-scene{position:relative;box-shadow:0 26px 65px #0317197a;animation:sceneEnter 1s cubic-bezier(.22,.75,.25,1)}
+@keyframes sceneEnter{from{opacity:.1;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.scene-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#183a37;border-bottom:1px solid #77978a42}
+.scene-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650;color:#dcece3}
+.scene-label i{width:8px;height:8px;background:#a1d3a6;border-radius:50%;box-shadow:0 0 0 3px #a1d3a62a}
+[data-playing="true"] .scene-label i{animation:scenePulse 1.8s ease-out infinite}
+@keyframes scenePulse{0%{box-shadow:0 0 0 0 #a1d3a659}70%,100%{box-shadow:0 0 0 6px #a1d3a600}}
+.scene-floors{color:#b8d7c6;font-size:11px;border:1px solid #5e8776;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.scene-frame{position:relative;aspect-ratio:900/510;background:#163235 url("../images/construction-preview.webp") center/cover no-repeat;overflow:hidden}
+.scene-frame canvas,.scene-frame img{width:100%;height:auto;display:block}
+.scene-frame noscript{position:absolute;inset:0}
+.scene-controls{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#1a3a37}
+.scene-status{min-width:0;flex:1}
+.scene-stage{display:block;font-weight:650;font-size:12px;margin-bottom:5px;color:#e3eee6}
+.scene-track{height:4px;background:#75968b44;border-radius:10px;overflow:hidden}
+.scene-track i{height:100%;display:block;background:#abd1b3;border-radius:10px;transition:width .08s linear;width:0}
+.scene-btn{background:#244b45;border:1px solid #628f7e;color:#e3eee6;border-radius:7px;padding:6px 10px;font-size:11px;cursor:pointer;white-space:nowrap}
+.scene-btn:hover:not(:disabled){background:#376651}.scene-btn:disabled{opacity:.5;cursor:default}
+.scene-caption{color:#aac6b8;font-size:10px;padding:0 15px 11px;background:#1a3a37}
+.quick-strip{padding:0 0 16px;background:#f3f5f3;position:relative;z-index:2}
+.quick-strip .quick-card{display:grid;grid-template-columns:1fr 1fr .72fr;gap:10px 22px;position:relative;top:-23px;align-items:end;box-shadow:0 18px 42px #17363216;border:1px solid #d7e4dc;padding:26px;scroll-margin-top:100px}
+.quick-strip .quick-card .card-eyebrow{grid-column:1/-1;margin:0}.quick-strip .quick-card h2{grid-column:1/-1;margin:0}.quick-strip .quick-card .muted{grid-column:1/-1}
+.quick-strip .quick-grid{grid-column:1/3;grid-row:4;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 0;align-self:end}
+.quick-strip .quick-grid label{min-width:0}
+.quick-strip .quick-area{grid-column:3;grid-row:4;margin:0;gap:7px;padding:10px;min-height:69px}
+.quick-strip .quick-area strong{font-size:18px}
+.quick-strip .quick-card button{grid-column:1/3}.quick-strip .quick-note{grid-column:3;margin:0;text-align:left}
+.home-premium .market-section{padding-top:15px}
+/* Motion motifs across other pages, not just the hero. */
+.market-tile .tile-icon,.process-card .process-icon{position:relative;overflow:hidden}
+.market-tile.motion-in-view .tile-icon::after,.process-card.motion-in-view .process-icon::after{content:"";position:absolute;inset:-50% -90%;transform:translateX(-70%) rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);animation:toolSweep 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes toolSweep{0%,44%{transform:translateX(-70%) rotate(22deg)}76%,100%{transform:translateX(70%) rotate(22deg)}}
+.process-card.motion-in-view .process-plot i{transform-origin:bottom;animation:columnRise 2.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*.13s)}
+.process-plot i:nth-child(2){--i:1}.process-plot i:nth-child(3){--i:2}
+@keyframes columnRise{0%,12%,100%{transform:scaleY(.5)}40%,80%{transform:scaleY(1)}}
+.process-card.motion-in-view .process-material i{animation:brickShift 2.8s ease-in-out infinite}
+.process-card.motion-in-view .process-material i:nth-child(2){animation-delay:.2s}.process-card.motion-in-view .process-material i:nth-child(3){animation-delay:.4s}
+@keyframes brickShift{0%,100%{transform:translateX(-1px)}45%{transform:translateX(3px)}}
+.process-card.motion-in-view .process-review i{transform-origin:left;animation:lineLength 2.8s ease-in-out infinite}
+.process-review i:nth-child(2){animation-delay:.2s}.process-review i:nth-child(3){animation-delay:.4s}
+@keyframes lineLength{0%,100%{transform:scaleX(.6)}45%,80%{transform:scaleX(1)}}
+.est-title.motion-in-view::before,.rates-title.motion-in-view::before{animation:drawingSlide 6s linear infinite}
+@keyframes drawingSlide{from{background-position:0 0}to{background-position:36px 18px}}
+.plot-card{position:relative;overflow:hidden}
+.plot-card .preview-dot{animation:scenePulse 2s ease-out infinite;border-radius:50%}
+.blueprint{position:relative;overflow:hidden}
+.blueprint.motion-in-view::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,#8acd9c2a 47%,#82b89690 50%,transparent 53%);transform:translateY(-100%);animation:blueprintScan 5s linear infinite;pointer-events:none}
+@keyframes blueprintScan{0%,15%{transform:translateY(-95%)}80%,100%{transform:translateY(95%)}}
+.blueprint.motion-in-view .plan-room{animation:roomGlow 4s ease-in-out infinite}
+.blueprint .plan-room:nth-child(2){animation-delay:.4s}.blueprint .plan-room:nth-child(3){animation-delay:.8s}
+@keyframes roomGlow{0%,100%{background:#ffffff08}50%{background:#8cc9ac39}}
+.studio-enter .header,.studio-enter .app-header{animation:headerSettle .6s cubic-bezier(.22,.75,.25,1)}
+@keyframes headerSettle{from{opacity:.5;transform:translateY(-7px)}to{opacity:1;transform:none}}
+/* The simulation never hides the budget; place after it on a stacked mobile layout. */
+.est-preview .calculator-scene{grid-row:auto}
+.calculator-scene{box-shadow:0 10px 28px #1b454022;border-color:#50776c}
+.calculator-scene .scene-header{padding:11px 13px}
+@media(max-width:1000px){.home-premium .house-layout{gap:22px;grid-template-columns:1fr 1.22fr}.home-premium .house-copy h1{font-size:clamp(39px,5.2vw,65px)}.quick-strip .quick-card{grid-template-columns:1fr 1fr;gap:12px}.quick-strip .quick-grid{grid-column:1/-1;grid-row:auto}.quick-strip .quick-area{grid-column:1;grid-row:auto}.quick-strip .quick-card button{grid-column:2}.quick-strip .quick-note{grid-column:1/-1;text-align:center}}
+@media(max-width:740px){.home-premium .house-layout{grid-template-columns:1fr;gap:24px}.home-premium .house-hero{padding:35px 0 42px}.home-premium .house-copy h1{font-size:clamp(48px,10vw,68px)}.home-premium .hero-actions{margin-top:16px}.hero-scene{border-radius:12px}.quick-strip .quick-card{padding:18px;top:-15px;grid-template-columns:1fr}.quick-strip .quick-grid{grid-template-columns:1fr 1fr}.quick-strip .quick-area,.quick-strip .quick-card button{grid-column:1/-1}.quick-strip .quick-note{text-align:left}.scene-header{padding:10px 12px}.scene-controls{gap:7px;padding:9px 10px}.scene-btn{padding:6px 8px}.scene-caption{padding:0 10px 8px}.est-preview .calculator-scene{grid-row:auto}}
+@media(max-width:365px){.quick-strip .quick-grid{grid-template-columns:1fr}.scene-controls{flex-wrap:wrap}.scene-status{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.house-hero::before,.arrow-motion,.scene-label i,.scene-track i{animation:none!important;transition:none!important}}
+html[data-motion-off="true"] .house-hero::before,html[data-motion-off="true"] .arrow-motion,html[data-motion-off="true"] .scene-label i,html[data-motion-off="true"] .scene-track i{animation:none!important;transition:none!important}
+@media print{.site-scene{display:none!important}}

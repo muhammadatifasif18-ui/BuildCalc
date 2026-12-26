@@ -1,0 +1,56 @@
+/* Phase 11: Blueprint-to-Reality visual system across all five pages. */
+.timelapse-scene{background:#173638;min-width:0}
+.timelapse-scene .scene-frame{isolation:isolate;margin:0}
+.timeline-overlay{position:absolute;top:13px;left:16px;pointer-events:none;padding:7px 10px;border-left:2px solid #a8dec9;background:#102d39bd;border-radius:0 5px 5px 0;color:#d7e9e3;z-index:1}
+.timeline-kind{font-size:9px;letter-spacing:1.35px;display:block;font-weight:700;color:#b9d4cd}
+.timeline-overlay .scene-stage{font-size:clamp(14px,1.8vw,22px);margin:1px 0 0;line-height:1.25}
+.timelapse-scene[data-stage="0"] .timeline-overlay{border-color:#75d4e9;background:#102c44da}
+.timelapse-scene[data-stage="5"] .timeline-overlay{border-color:#b8e0af;background:#163d31da}
+.timeline-ui{background:#193b37;padding:0 14px 10px}
+.timelapse-scene .scene-controls{padding:10px 0 9px;background:none;gap:7px}
+.scene-speed-label{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:11px;color:#acd0bc;font-weight:500}
+.scene-speed-label select{background:#244b45;color:#e9f2ea;border:1px solid #628f7e;border-radius:6px;font-family:inherit;font-size:11px;padding:5px;min-width:41px}
+.scene-time{font-size:11px;color:#b5d5c2;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:3px}
+.scene-scrub{--progress:0%;display:block;width:100%;margin:0 0 11px;height:6px;appearance:none;border:0;border-radius:9px;background:linear-gradient(to right,#b2dbb6 0%,#b2dbb6 var(--progress),#49766b var(--progress),#49766b 100%);cursor:pointer;accent-color:#d1edc9}
+.scene-scrub::-webkit-slider-thumb{appearance:none;height:13px;width:13px;border:2px solid #d6ead3;border-radius:50%;background:#7db497;box-shadow:0 0 0 3px #b4d9b133}
+.scene-scrub::-moz-range-thumb{height:11px;width:11px;border:2px solid #d6ead3;border-radius:50%;background:#7db497}
+.timeline-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.timeline-steps button{border:1px solid #456f63;background:#24463f;color:#c2d7c8;padding:7px 2px;border-radius:6px;font:inherit;font-size:clamp(9px,1vw,11px);line-height:1.25;cursor:pointer;overflow-wrap:anywhere;transition:background .25s,border-color .25s,color .25s}
+.timeline-steps button:hover{background:#376a56}
+.timeline-steps button.active{background:#c4e2c0;color:#163b31;border-color:#c4e2c0;font-weight:750}
+.timelapse-scene .scene-caption{padding-top:2px;font-size:9px}
+.hero-scene{border-radius:18px}
+.timeline-banner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:20px;align-items:stretch;margin-bottom:26px;background:#eaf1ed;border:1px solid #d6e4dc;border-radius:16px;padding:19px;overflow:hidden}
+.timeline-banner .est-title,.timeline-banner .rates-title,.timeline-banner .calc-heading{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;margin:0;padding:10px 14px;border:0;background:none;min-width:0}
+.timeline-banner .est-title h1,.timeline-banner .rates-title h1,.timeline-banner .calc-heading h1{font-size:clamp(30px,3.5vw,49px);line-height:1.1;color:#1a4035;letter-spacing:-1.5px;margin:0 0 5px}
+.timeline-banner .rates-title .card-eyebrow,.timeline-banner .est-title .card-eyebrow,.timeline-banner .calc-heading .eyebrow{margin:0 0 4px}
+.timeline-banner .est-title::before,.timeline-banner .rates-title::before{opacity:.55}
+.timeline-banner .est-title .btn,.timeline-banner .calc-heading .btn{align-self:flex-start}
+.compact-scene{max-width:480px;justify-self:end;width:100%;align-self:center;border-radius:12px;box-shadow:0 10px 26px #1d453b21}
+.compact-scene .scene-header{padding:9px 11px}.compact-scene .scene-header .scene-label{font-size:11px}
+.compact-scene .timeline-ui{padding-inline:10px}
+.compact-scene .timeline-overlay{top:8px;left:9px;padding:5px 7px}
+.compact-scene .timeline-kind{font-size:8px}
+.compact-scene .scene-stage{font-size:14px}
+.compact-scene .scene-controls{padding:8px 0;gap:5px}
+.compact-scene .scene-btn{padding:5px 7px}
+.compact-scene .timeline-steps{gap:3px}
+.compact-scene .timeline-steps button{font-size:9px;padding:6px 2px}
+.dashboard-timeline-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:12px}
+.dashboard-timeline-copy h2{font-size:clamp(27px,3.4vw,44px)!important;line-height:1.09;letter-spacing:-1.4px!important;color:#1a4035}
+.dashboard-timeline-copy .btn{white-space:normal}
+.dashboard-banner{margin-bottom:24px}
+.blueprint-enter .timeline-banner,.blueprint-enter .hero-scene{animation:blueprintIntro .8s cubic-bezier(.22,.75,.25,1) both}
+@keyframes blueprintIntro{0%{opacity:.3;transform:translateY(9px);filter:saturate(.5)}100%{opacity:1;transform:none;filter:saturate(1)}}
+.scene-stage{transition:color .25s}
+.rate-card.motion-in-view,.project-row.motion-in-view{transition:border-color .25s,box-shadow .25s}
+.rate-card.motion-in-view:hover,.project-row.motion-in-view:hover{border-color:#77a995;box-shadow:0 8px 25px #17363213}
+@media(max-width:1000px){.timeline-banner{grid-template-columns:minmax(0,1fr) minmax(290px,1fr);gap:12px;padding:14px}.compact-scene .scene-speed-label{font-size:0;gap:0}.compact-scene .scene-time{font-size:10px}.dashboard-timeline-copy{padding:5px}}
+@media(max-width:780px){.timeline-banner{grid-template-columns:1fr;padding:14px;gap:12px}.timeline-banner .est-title,.timeline-banner .rates-title,.timeline-banner .calc-heading{padding:6px}.compact-scene{max-width:none;justify-self:stretch}.dashboard-timeline-copy{padding:5px}.timeline-steps button{font-size:10px}.compact-scene .timeline-steps button{font-size:10px}.timeline-banner .est-title h1,.timeline-banner .rates-title h1,.timeline-banner .calc-heading h1{font-size:32px}}
+@media(max-width:365px){.timeline-steps{grid-template-columns:repeat(3,1fr)}.scene-time{margin-left:auto}.scene-speed-label{font-size:0;gap:0}.timeline-overlay{top:7px;left:7px;padding:4px 6px}.timeline-kind{font-size:7px}.timeline-overlay .scene-stage{font-size:12px}}
+@media print{.timelapse-scene{display:none!important}.timeline-banner{display:block;padding:0;background:white;border:0}.dashboard-banner{display:none!important}}
+/* Override form styles scoped to legacy calculators, so the timeline stays compact. */
+.timeline-ui input.scene-scrub{appearance:none;display:block;width:100%;min-height:0!important;height:6px!important;padding:0!important;margin:0 0 11px!important;border:0!important;border-radius:9px;background:linear-gradient(to right,#b2dbb6 0%,#b2dbb6 var(--progress),#49766b var(--progress),#49766b 100%)!important}
+.timeline-ui .scene-speed{display:inline-block;min-height:0!important;width:auto!important;min-width:41px;margin:0!important;padding:5px!important;background:#244b45!important;color:#e9f2ea!important;border:1px solid #628f7e!important}
+.timeline-ui .scene-speed-label{display:flex;align-items:center;margin:0 0 0 auto;color:#b5d5c2}
+.timeline-ui input.scene-scrub:focus-visible{outline:2px solid #c6e6cc!important;outline-offset:5px}

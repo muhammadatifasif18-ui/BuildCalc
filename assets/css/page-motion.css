@@ -1,0 +1,173 @@
+/* Phase 12 · whole-page Blueprint to Reality. No animation-player boxes. */
+:root{
+ --page-ink:#173c36;--page-line:#c8dbd2;--page-paper:#f0f4ef;--page-accent:#398575;--page-progress:0;
+ --rail-width:min(29vw,460px);--page-ease:cubic-bezier(.22,.75,.25,1)
+}
+.motion-page{background:#f1f5f0;min-height:100vh;isolation:isolate}
+.motion-page main{position:relative;z-index:1}
+.motion-page .header,.motion-page .app-header{z-index:15;position:sticky;top:0}
+.motion-page .footer{position:relative;z-index:4}
+.motion-page .app-main{background:transparent!important}
+.page-construction{position:fixed;pointer-events:none;z-index:0;inset:0 0 0 auto;width:100%;overflow:hidden;opacity:.13;background:linear-gradient(135deg,#153944,#234a42);isolation:isolate}
+.draft-grid{position:absolute;inset:-30px;opacity:.28;background-image:linear-gradient(#93c7d12e 1px,transparent 1px),linear-gradient(90deg,#93c7d12e 1px,transparent 1px);background-size:27px 27px;animation:gridSurvey 12s linear infinite}
+@keyframes gridSurvey{to{transform:translate(27px,27px)}}
+.draft-grid::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#b5e1dc17 49%,transparent 53%);animation:surveySweep 6s ease-in-out infinite}
+@keyframes surveySweep{0%,100%{transform:translateX(-55%)}50%{transform:translateX(55%)}}
+.draft-canvas{display:block;position:absolute;width:min(88vw,760px);height:auto;right:0;top:50%;transform:translateY(-42%);z-index:2}
+.draft-header,.draft-footer,.draft-steps,.draft-tower{display:none}
+.page-progress{height:4px;background:#bbd1c333;overflow:hidden;position:absolute;bottom:-1px;left:0;right:0;pointer-events:none}
+.page-progress i{display:block;height:100%;background:linear-gradient(90deg,#5b9f9a,#a5cba7);transform:scaleX(0);transform-origin:left;transition:transform .12s linear}
+.motion-page .house-hero{min-height:480px;padding:80px 0 74px;background:#152f35;isolation:isolate}
+.motion-page .house-hero::before{opacity:.83;background-position:66% center;animation:heroSite 20s ease-in-out infinite alternate}
+.motion-page .house-hero::after{background:linear-gradient(90deg,#102e35ef 0%,#102e35cc 42%,#173d3b55 100%)}
+@keyframes heroSite{0%{transform:scale(1.015)}100%{transform:scale(1.09) translateX(-1%)}}
+.motion-page .house-layout{display:block;position:relative}
+.motion-page .house-copy{max-width:660px}
+.motion-page .house-copy h1{font-size:clamp(49px,6.8vw,94px);line-height:.98;letter-spacing:-.062em;margin-bottom:23px}
+.motion-page .house-copy .hero-kicker{color:#b4daca}
+.motion-page .house-copy>p:not(.hero-kicker){max-width:500px;line-height:1.65}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.hero-actions .primary{background:#c3dfbf;color:#183d31}
+.hero-link{border:1px solid #bbd5c58a;color:#e7f1e9}
+.hero-link:hover{background:#b6d2c122}
+.moving-arrow{display:inline-block;animation:arrowTravel 1.8s ease-in-out infinite}
+@keyframes arrowTravel{0%,100%{transform:none}50%{transform:translateX(5px)}}
+.quick-strip{background:transparent;padding:0 0 24px;position:relative;z-index:2}
+.quick-strip .quick-card{margin-top:-26px;padding:27px;position:relative;box-shadow:0 15px 42px #173d3217}
+.quick-strip .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}
+.quick-strip .quick-area{max-width:100%;margin:0 0 18px;grid-template-columns:1fr 1fr}
+.motion-page .market-section,.motion-page .how-new,.motion-page .closing-section{background:transparent;border:0}
+.motion-page .market-section{padding-top:26px}
+.motion-page .how-new{padding-top:42px;padding-bottom:45px}
+.motion-page .closing-section{padding-top:28px}
+.motion-page .estimator,.motion-page .rates-main,.motion-page .calc-main,.motion-page .content{padding-top:35px}
+.motion-page .est-title,.motion-page .rates-title,.motion-page .calc-heading,.motion-page .page-heading{position:relative;overflow:hidden;background:linear-gradient(110deg,#f5f9f6,#e6f0e9);border:1px solid #ccdfd3;border-radius:15px;padding:23px 24px}
+.motion-page .est-title h1,.motion-page .rates-title h1,.motion-page .calc-heading h1{color:#1b453c;letter-spacing:-1.5px}
+.motion-page .calc-heading{margin-bottom:22px}
+.motion-page .calc-heading h1{font-size:clamp(33px,4.5vw,53px)}
+/* Scroll-linked drafting boundaries on real sections, not media panels. */
+.build-chapter{--chapter-progress:0;position:relative}
+.build-chapter:not(.house-hero)::after{content:"";display:block;position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,#559e92,#9bc5a7);transform:scaleX(var(--chapter-progress));transform-origin:left;pointer-events:none;border-radius:8px 8px 0 0;opacity:.83;z-index:2}
+.build-chapter.in-build-view:not(.house-hero)::after{box-shadow:0 0 9px #7bb5a46b}
+.build-component{--component-accent:#5d9a81}
+.market-tile,.process-card,.manufacturer,.grade,.metric,.panel,.est-card,.rate-card,.calc-card,.quick-card{transition:transform .28s var(--page-ease),border-color .28s,box-shadow .28s,background .28s;position:relative}
+.market-tile:hover,.process-card:hover,.manufacturer:hover,.grade:hover,.metric:hover{transform:translateY(-5px);border-color:#94bba7;box-shadow:0 14px 29px #234f3b1c}
+.motion-page .est-card:focus-within,.motion-page .calc-card:focus-within,.motion-page .rate-card:focus-within{border-color:#95beaa;box-shadow:0 9px 35px #1f624522}
+.motion-page label.field-active{color:#0c755f}
+.motion-page label.field-active::after{content:"";display:block;height:2px;background:linear-gradient(90deg,#67a491,transparent);margin-top:4px;animation:fieldTrace .5s ease-out;transform-origin:left;pointer-events:none;position:absolute;bottom:-4px;left:0;right:0}
+.motion-page label{position:relative}
+@keyframes fieldTrace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.motion-page :is(input,select,textarea){transition:background .2s,border-color .2s,box-shadow .25s}
+.motion-page :is(input,select,textarea):focus{background:#fff;border-color:#69a990;box-shadow:0 0 0 3px #9fcab43c}
+.motion-page .btn{position:relative;overflow:hidden;isolation:isolate}
+.motion-page .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff28 48%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+.motion-page .btn:hover::before{animation:buttonSweep .65s ease-out}
+@keyframes buttonSweep{to{transform:translateX(115%)}}
+.motion-page .nav-links a::after{height:3px}
+.motion-page .brand-mark i{animation:logoRaise 5s ease-in-out infinite;transform-origin:bottom}
+.motion-page .brand-mark i:nth-child(2){animation-delay:.13s}
+.motion-page .brand-mark i:nth-child(3){animation-delay:.26s}
+@keyframes logoRaise{0%,73%,100%{transform:scaleY(1)}85%{transform:scaleY(.48)}}
+.motion-page .bar-track span,.motion-page .bar-track>div{transform-origin:left;animation:buildBar .82s var(--page-ease) both;background:linear-gradient(90deg,#3f8a75,#82bda1)}
+@keyframes buildBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.budget-lines>div,.floor-line,.project-row,.quote-row,.estimator tbody tr,.estimate tbody tr{transition:background .2s,border-color .2s}
+.budget-lines>div:hover{background:#ffffff0b}.floor-line:hover,.project-row:hover,.quote-row:hover{background:#e9f3ed}
+.motion-page .estimator tbody tr:hover,.motion-page .estimate tbody tr:hover{background:#e4f0e8}
+.motion-page .estimate-card{background:linear-gradient(125deg,#173d38,#2b6650);border-radius:15px;position:relative;overflow:hidden}
+.estimate-card.in-build-view::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent,#d3edc917,transparent);transform:translateX(-100%);animation:budgetLight 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes budgetLight{0%,40%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+/* Material cards physically assemble their construction-themed icon on entry. */
+.material-motion{position:relative;isolation:isolate;display:block;width:100%;height:72px;overflow:hidden;border-radius:9px;background:linear-gradient(135deg,#e1ece5,#f5f8f4);margin-bottom:12px;box-shadow:inset 0 0 0 1px #d3e1d7}
+.material-motion::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#67958a15 1px,transparent 1px),linear-gradient(90deg,#67958a15 1px,transparent 1px);background-size:15px 15px}
+.material-motion::after{content:"";position:absolute;height:7px;width:64px;border-radius:50%;bottom:8px;left:50%;transform:translateX(-50%);background:#47675b27;filter:blur(3px)}
+.material-motion i{--dx:0px;--dy:0px;position:absolute;display:block;left:50%;bottom:14px;width:20px;height:17px;border-radius:2px;background:#94ae9c;transform:translate(var(--dx),var(--dy));z-index:1;box-shadow:inset -3px -3px #00000013}
+.in-build-view .material-motion i{animation:assemblePiece 1s cubic-bezier(.22,.8,.3,1) both;animation-delay:calc(var(--piece)*95ms)}
+@keyframes assemblePiece{0%{opacity:.1;transform:translate(var(--dx),calc(var(--dy) - 28px)) scale(.85)}100%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}}
+.material-brick i{width:26px;height:13px;background:linear-gradient(155deg,#c39a7c,#a97860);border:1px solid #9b725f}
+.material-brick i:nth-child(1){--dx:-39px}.material-brick i:nth-child(2){--dx:-11px}.material-brick i:nth-child(3){--dx:17px}.material-brick i:nth-child(4){--dx:-25px;--dy:-15px}.material-brick i:nth-child(5){--dx:3px;--dy:-15px}.material-brick i:nth-child(6){--dx:-11px;--dy:-30px}
+.material-cement i{width:24px;height:27px;background:linear-gradient(155deg,#d0c9a7,#a9aa8e);border:1px solid #a9ac91;border-radius:5px 4px 5px 4px}
+.material-cement i::after{content:"";position:absolute;left:2px;right:2px;top:10px;height:7px;background:#6b9780}
+.material-cement i:nth-child(1){--dx:-38px}.material-cement i:nth-child(2){--dx:-12px}.material-cement i:nth-child(3){--dx:14px}.material-cement i:nth-child(4){--dx:-25px;--dy:-17px}.material-cement i:nth-child(5){--dx:1px;--dy:-17px}.material-cement i:nth-child(6){display:none}
+.material-steel i{width:65px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,#6d8b89 0 4px,#a9bdba 4px 6px);box-shadow:1px 2px 2px #35514c3b}
+.material-steel i:nth-child(1){--dx:-36px;--dy:-2px}.material-steel i:nth-child(2){--dx:-31px;--dy:-9px}.material-steel i:nth-child(3){--dx:-40px;--dy:-16px}.material-steel i:nth-child(4){--dx:-31px;--dy:-23px}.material-steel i:nth-child(5){--dx:-35px;--dy:-30px}.material-steel i:nth-child(6){--dx:-28px;--dy:-37px}
+.material-stone i,.material-sand i{width:24px;height:15px;border-radius:42% 52% 27% 38%;background:linear-gradient(145deg,#acb5b2,#829590)}
+.material-sand i{background:linear-gradient(145deg,#c9c19e,#aaa67b)}
+.material-stone i:nth-child(1),.material-sand i:nth-child(1){--dx:-32px}.material-stone i:nth-child(2),.material-sand i:nth-child(2){--dx:-10px}.material-stone i:nth-child(3),.material-sand i:nth-child(3){--dx:12px}.material-stone i:nth-child(4),.material-sand i:nth-child(4){--dx:-22px;--dy:-10px}.material-stone i:nth-child(5),.material-sand i:nth-child(5){--dx:0px;--dy:-10px}.material-stone i:nth-child(6),.material-sand i:nth-child(6){--dx:-11px;--dy:-20px}
+.in-build-view .material-motion::before{animation:gridSurvey 6s linear infinite}
+.in-build-view .process-plot i{animation:processLift 2.5s ease-in-out infinite;transform-origin:bottom}
+.process-plot i:nth-child(2){animation-delay:.18s}.process-plot i:nth-child(3){animation-delay:.36s}
+@keyframes processLift{0%,100%{transform:scaleY(.45)}40%,80%{transform:scaleY(1)}}
+.in-build-view .process-material i{animation:processStack 2.6s ease-in-out infinite}
+.process-material i:nth-child(2){animation-delay:.2s}.process-material i:nth-child(3){animation-delay:.4s}
+@keyframes processStack{0%,100%{transform:translateY(-4px)}40%,80%{transform:none}}
+.in-build-view .process-review i{animation:processTrace 2.7s ease-in-out infinite;transform-origin:left}
+.process-review i:nth-child(2){animation-delay:.2s}.process-review i:nth-child(3){animation-delay:.4s}
+@keyframes processTrace{0%,100%{transform:scaleX(.45)}45%,80%{transform:scaleX(1)}}
+.metric{overflow:hidden}.metric-build{display:flex;align-items:end;justify-content:end;gap:4px;position:absolute;bottom:12px;right:12px;opacity:.26;pointer-events:none}
+.metric-build i{display:block;width:7px;border-radius:2px;background:#3e9178;height:12px;transform-origin:bottom}
+.metric-build i:nth-child(2){height:18px}.metric-build i:nth-child(3){height:26px}.metric-build i:nth-child(4){height:35px}
+.metric.in-build-view .metric-build i{animation:metricRise 3s ease-in-out infinite}
+.metric-build i:nth-child(2){animation-delay:.15s}.metric-build i:nth-child(3){animation-delay:.3s}.metric-build i:nth-child(4){animation-delay:.45s}
+@keyframes metricRise{0%,100%{transform:scaleY(.4)}45%,75%{transform:scaleY(1)}}
+.welcome-panel .blueprint{position:relative;overflow:hidden}
+.welcome-panel.in-build-view .blueprint::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 44%,#82c3b255 49%,#80bc9a55 50%,transparent 53%);animation:blueprintScan 5s linear infinite;pointer-events:none}
+@keyframes blueprintScan{from{transform:translateY(-95%)}to{transform:translateY(95%)}}
+.floor-massing{min-height:36px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:2px;background:linear-gradient(90deg,transparent,#e2eee5,transparent);padding:8px 0;margin:12px 0 0}
+.floor-massing>span{display:flex;align-items:center;justify-content:center;width:94px;min-height:12px;gap:5px;background:#b7d4c3;border:1px solid #7ea99a;box-shadow:5px 2px #7da697;transform-origin:bottom;animation:massFloor .55s var(--page-ease) both;animation-delay:calc(var(--level)*75ms)}
+.floor-massing i{width:12px;height:7px;background:#417268;border:1px solid #a9c9b9}
+@keyframes massFloor{from{opacity:.1;transform:translateY(-9px) scaleY(.5)}to{opacity:1;transform:none}}
+/* Wide display: the scroll-driven architecture is a full-height site margin, not a video/card. */
+@media(min-width:1280px){
+ .page-construction{z-index:2;top:76px;width:var(--rail-width);opacity:1;background:linear-gradient(90deg,#1f4943,#16373c);border-left:1px solid #65857944}
+ .draft-canvas{width:112%;max-width:none;right:-6%;top:47%;transform:translateY(-40%);opacity:1}
+ .draft-header{display:block;position:absolute;left:23px;right:20px;top:8%;z-index:3}
+ .draft-header small{font-size:10px;letter-spacing:1.6px;color:#a7cdbb}
+ .draft-header strong{display:block;font-size:clamp(22px,2.3vw,36px);font-weight:700;letter-spacing:-1px;color:#e2eee5;line-height:1.2;margin-top:5px}
+ .draft-steps{display:flex;position:absolute;bottom:17%;left:23px;right:23px;gap:6px;z-index:3}
+ .draft-steps i{flex:1;height:4px;background:#9bb7aa40;border-radius:2px;transition:background .3s}
+ .draft-steps i.built{background:#bddcb8}
+ .draft-footer{display:flex;position:absolute;left:23px;right:23px;bottom:12%;align-items:center;justify-content:space-between;gap:10px;color:#afd0c0;font-size:9px;letter-spacing:.6px;z-index:3}
+ .draft-footer b{color:#e2eee4;font-size:17px;letter-spacing:0}
+ .draft-tower{display:flex;position:absolute;right:5%;bottom:29%;flex-direction:column-reverse;width:12px;gap:3px;opacity:.45}
+ .draft-tower span{height:9px;background:#b7d6b9;transform-origin:bottom;transform:scaleY(var(--rise,0));transition:transform .2s}
+ .home-motion main>section>.container{width:calc(100% - var(--rail-width) - 8vw);max-width:1180px;margin-left:4vw;margin-right:0}
+ .motion-page main.container:not(.content){width:calc(100% - var(--rail-width) - 8vw);margin-left:4vw;margin-right:0;max-width:none}
+ .home-motion .house-hero{min-height:480px}
+ .dashboard-motion .page-construction{top:73px}
+ .dashboard-motion .content{width:calc(100% - var(--rail-width) - 18px);max-width:none;margin:0;padding:26px 20px}
+ .dashboard-motion .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard-motion .app-header .header-right{margin-right:var(--rail-width)}
+}
+@media(min-width:1280px) and (max-width:1580px){
+ .home-motion .market-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .motion-page .est-layout{grid-template-columns:1fr}
+ .motion-page .est-preview{grid-template-columns:1fr 1fr}
+ .motion-page .calc-layout{grid-template-columns:1fr}
+ .dashboard-motion .content .welcome-panel{grid-template-columns:1fr}
+ .dashboard-motion .content .two-col{grid-template-columns:1fr}
+ .dashboard-motion .content .panel-grid{grid-template-columns:1fr}
+}
+@media(max-width:1279px){.page-construction{width:100%;opacity:.12;top:0}.draft-canvas{width:70vw;right:-15vw}.motion-page .house-hero{min-height:440px}.motion-page .app-main{background:#f3f5f3cc!important}}
+@media(max-width:740px){
+ .page-construction{opacity:.10}.draft-canvas{width:110vw;right:-29vw}
+ .motion-page .house-hero{min-height:380px;padding:50px 0 64px}
+ .motion-page .house-copy h1{font-size:clamp(45px,11vw,64px)}
+ .motion-page .quick-strip .quick-card{padding:18px;margin-top:-21px}
+ .quick-strip .quick-grid{grid-template-columns:1fr 1fr}
+ .motion-page .est-title,.motion-page .rates-title,.motion-page .calc-heading,.motion-page .page-heading{padding:17px}
+ .motion-page .est-preview{grid-template-columns:1fr}
+ .material-motion{height:64px}
+}
+@media(max-width:365px){.quick-strip .quick-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.motion-page *,.motion-page *::before,.motion-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html[data-motion-off=true] .motion-page *,html[data-motion-off=true] .motion-page *::before,html[data-motion-off=true] .motion-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media print{.page-construction,.page-progress,.motion-toggle,.material-motion,.metric-build,.floor-massing{display:none!important}.motion-page main.container:not(.content),.dashboard-motion .content{width:100%;margin:0}.build-chapter::after{display:none}}
+@media(min-width:1280px) and (max-width:1580px){
+ .dashboard-motion .lower-grid{grid-template-columns:1fr}
+ .rates-motion .rates-layout{grid-template-columns:1fr}
+ .rates-motion .brand-grid,.rates-motion .grade-grid,.rates-motion .quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard-motion .page-heading{flex-wrap:wrap}
+}
+.motion-page .hero-actions>a{transition:transform .25s,background .25s,color .25s}
+.motion-page .hero-actions>a:hover{transform:translateY(-3px)}
+html[data-motion-off="true"]{scroll-behavior:auto!important}
