@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Estimate bricks, cement, sand, tiles and paint for a room with BuildCalc's construction material calculator.">
+<title>Construction Material Calculator | BuildCalc</title>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/brand.css">
+<link rel="stylesheet" href="assets/css/calculator.css">
+<link rel="stylesheet" href="assets/css/light-tools.css">
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/rate-data.js" defer></script>
+<script src="assets/js/calculator.js" defer></script>
+<link rel="stylesheet" href="assets/css/motion.css"><link rel="stylesheet" href="assets/css/cinematic.css"><link rel="stylesheet" href="assets/css/realistic.css"><script defer src="assets/js/realistic.js"></script></head>
+<body class="motion-page room-motion">
+<header class="header"><nav class="container navbar" aria-label="Main navigation">
+<a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">build<span>calc.</span><small>PAKISTAN</small></span></a>
+<button class="menu" id="menuToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+<ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="rates.html">Material prices</a></li><li><a class="active" href="room-calculator.html" aria-current="page">Calculator</a></li><li><a href="dashboard.html">My Projects</a></li><li><a href="index.html#about">About</a></li></ul>
+<a class="btn outline nav-btn" href="dashboard.html">My Projects →</a>
+</nav></header>
+<main class="container calc-main">
+<div class="calc-heading"><div><p class="eyebrow">CONSTRUCTION ESTIMATOR</p><h1>Calculate your <span>materials.</span></h1><p class="muted">Enter room measurements to estimate quantities and material costs. No sign-in required.</p></div><button type="button" class="btn outline" id="reset">Reset inputs</button></div>
+<form id="calcForm">
+<div class="calc-layout">
+<div class="input-column">
+<section class="calc-card">
+<div class="card-heading"><h2>Room dimensions</h2><span class="unit-tag">Feet / inches</span></div>
+<p class="hint">Use inside room dimensions. For multiple identical rooms, each room is estimated separately without shared walls.</p>
+<div class="field-grid">
+<label>Length (ft)<input id="length" type="number" min="1" max="300" step="0.01" value="20" required></label>
+<label>Width (ft)<input id="width" type="number" min="1" max="300" step="0.01" value="15" required></label>
+<label>Wall height (ft)<input id="height" type="number" min="1" max="40" step="0.01" value="10" required></label>
+<label>Wall thickness (in)<select id="thickness"><option value="4.5">4.5 inches</option><option value="9" selected>9 inches</option></select></label>
+<label>Number of identical rooms<input id="rooms" type="number" min="1" max="100" step="1" value="1" required></label>
+<label>Project name (optional)<input id="projectName" maxlength="80" placeholder="My construction project"></label>
+</div>
+</section>
+<section class="calc-card">
+<div class="card-heading"><h2>Doors &amp; windows</h2><span class="unit-tag">Per room</span></div>
+<p class="hint">Enter openings to deduct their area from walls. Use zero if there are none.</p>
+<div class="opening-grid">
+<div class="opening-title">Doors</div><label>Count<input id="doors" type="number" min="0" max="100" step="1" value="1" required></label><label>Width (ft)<input id="doorW" type="number" min="0.1" max="300" step="0.01" value="3" required></label><label>Height (ft)<input id="doorH" type="number" min="0.1" max="40" step="0.01" value="7" required></label>
+<div class="opening-title">Windows</div><label>Count<input id="windows" type="number" min="0" max="100" step="1" value="2" required></label><label>Width (ft)<input id="windowW" type="number" min="0.1" max="300" step="0.01" value="4" required></label><label>Height (ft)<input id="windowH" type="number" min="0.1" max="40" step="0.01" value="4" required></label>
+</div>
+</section>
+<section class="calc-card">
+<h2>Materials to estimate</h2>
+<div class="check-grid"><label><input type="checkbox" id="masonry" checked> Brickwork &amp; mortar</label><label><input type="checkbox" id="flooring" checked> Floor tiles</label><label><input type="checkbox" id="painting" checked> Interior wall paint</label></div>
+<details><summary>Calculation assumptions &amp; wastage</summary>
+<p class="hint">Default values are illustrative. Adjust to match your actual brick dimensions, mortar specification and paint manufacturer coverage.</p>
+<div class="field-grid">
+<label>Brick length (in)<input id="brickL" type="number" min="1" max="24" step="0.01" value="9" required></label>
+<label>Brick width (in)<input id="brickW" type="number" min="1" max="24" step="0.01" value="4.5" required></label>
+<label>Brick height (in)<input id="brickH" type="number" min="1" max="24" step="0.01" value="3" required></label>
+<label>Mortar joint (in)<input id="joint" type="number" min="0.1" max="1" step="0.025" value="0.375" required></label>
+<label>Mortar sand ratio (1 : N)<input id="ratio" type="number" min="1" max="12" step="0.1" value="6" required></label>
+<label>Brick &amp; mortar wastage (%)<input id="mWaste" type="number" min="0" max="50" step="0.1" value="5" required></label>
+<label>Tile wastage (%)<input id="tWaste" type="number" min="0" max="50" step="0.1" value="10" required></label>
+<label>Paint coverage (sq.ft/L/coat)<input id="coverage" type="number" min="1" max="500" step="1" value="100" required></label>
+<label>Paint coats<input id="coats" type="number" min="1" max="10" step="1" value="2" required></label>
+<label>Paint wastage (%)<input id="pWaste" type="number" min="0" max="50" step="0.1" value="5" required></label>
+</div>
+</details>
+</section>
+<div class="form-actions"><button class="btn primary" type="submit">Calculate estimate →</button><span class="hint">Results also update while you type.</span></div>
+<p class="error-msg" id="error" role="alert"></p>
+</div>
+<aside class="preview-column">
+<section class="calc-card preview"><div class="card-heading"><h2>Live floor plan</h2><span class="live"><i></i> Live</span></div><canvas id="plan" width="600" height="390" aria-label="Schematic rectangular room floor plan"></canvas><p class="hint">Typical room, top view. Opening positions and shared walls are not modeled.</p>
+<div class="area-grid"><div><span>Floor area, total</span><strong id="floorArea">—</strong></div><div><span>Net interior wall area</span><strong id="wallArea">—</strong></div><div><span>Openings, total</span><strong id="openingArea">—</strong></div><div><span>Brickwork volume</span><strong id="wallVolume">—</strong></div></div>
+</section>
+<section class="calc-card result-summary"><h2>Estimated quantities</h2><p class="hint">For all selected rooms, including specified wastage.</p><div id="quickResults"></div><a href="#estimate" class="btn outline full">View full estimate ↓</a></section>
+</aside>
+</div>
+<section class="calc-card estimate" id="estimate">
+<div class="card-heading"><div><h2>Material estimate &amp; cost</h2><p class="hint">Select a city and use the dated official reference or your supplier quotation.</p></div><span class="unit-tag">PKR</span></div>
+<div class="rate-picker"><label>City<select id="calcCity"></select></label><label>Cement brand<select id="calcBrand"></select></label><label>Brick grade<select id="calcGrade"></select></label><div class="picker-actions"><button class="btn outline" id="applyRates" type="button">Apply selected rates</button><a href="rates.html#quotes" class="text-link">Add supplier quote →</a></div></div><p id="rateProvenance" class="hint" role="status">Rates are editable. A PBS reference is not a brand-specific selling price.</p><div class="table-scroll"><table><thead><tr><th>Material</th><th>Quantity</th><th>Unit</th><th>Rate (Rs.)</th><th>Amount (Rs.)</th></tr></thead><tbody id="materialRows"></tbody></table></div>
+<div class="cost-bottom"><div><label for="labor">Optional labor cost (Rs.)</label><input id="labor" type="number" min="0" step="0.01" placeholder="0"></div><div class="total"><span>Material subtotal</span><strong id="materialCost">—</strong><span>Estimated total incl. labor</span><strong id="grandTotal">—</strong><p id="rateMessage" class="hint">Enter rates to calculate cost.</p></div></div>
+<div class="estimate-actions"><button id="saveEstimate" class="btn primary" type="button">Save project</button><button id="printEstimate" class="btn outline" type="button">Print / Save PDF</button><a class="btn outline" href="dashboard.html#projects">My Projects →</a></div>
+<p id="saveMessage" role="status" class="hint"></p>
+</section>
+<section class="calc-card exclusions"><h2>What this estimate covers</h2><p>Rectangular room masonry, mortar ingredients, floor tiles and interior wall paint only. Cement and sand here are for brick mortar, not concrete, plaster, screed or tile adhesive. Foundation, roof, columns, reinforcement, services, finishes beyond the listed materials, transport and tax are excluded. This is a preliminary budgeting tool, not a structural design or complete building cost. Verify quantities and specifications with a qualified professional before purchasing.</p><p class="hint">Mortar approximation: wet mortar = masonry volume minus theoretical brick solid volume; dry factor 1.33; 50 kg cement bag assumed to occupy 1.23 cubic ft. Paint excludes ceilings and reveals. No shared walls deducted.</p></section>
+</form>
+</main>
+<footer class="footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">build<span>calc.</span><small>PAKISTAN</small></span></a><p>Plan. Calculate. Build better.</p><p>© <span id="year">2026</span> BuildCalc</p></div><small class="photo-credit">Construction imagery is illustrative, not a project-specific design.</small></footer>
+</body></html>
